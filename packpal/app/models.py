@@ -1,6 +1,6 @@
 from sqlalchemy import Column, Integer, String, Text, DateTime
 
-from database import Base
+from packpal.app.database import Base
 
 
 class Gear(Base):

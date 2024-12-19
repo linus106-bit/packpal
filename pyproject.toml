@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "packpal"
+version = "0.1"
+description = "A package for managing gear and related operations."
+readme = "README.md"
+license = { text = "MIT" }
+dependencies = [
+    "fastapi",
+    "starlette",
+    "uvicorn[standard]",
+    "sqlalchemy",
+    "alembic"
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]

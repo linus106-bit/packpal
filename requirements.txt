@@ -1,4 +1,5 @@
 fastapi
+starlette
 uvicorn[standard]
 sqlalchemy
 alembic
