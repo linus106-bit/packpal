@@ -23,6 +23,7 @@ jobs:
         uses: anthropics/claude-code-action@v1
         with:
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          show_full_output: true
           # Linear에서 넘어온 이슈 제목과 내용을 Claude에게 전달
           prompt: |
             사용자가 다음 이슈를 해결해달라고 요청했습니다.
