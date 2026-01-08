@@ -8,6 +8,7 @@ jobs:
     if: github.event.label.name == 'claude-fix'  # 'claude-fix' 라벨이 붙었을 때만 실행
     runs-on: ubuntu-latest
     permissions:
+      id-token: write
       contents: write
       pull-requests: write
       issues: write
