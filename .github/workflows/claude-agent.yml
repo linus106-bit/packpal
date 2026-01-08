@@ -1,0 +1,31 @@
+name: Claude Code Agent
+on:
+  issues:
+    types: [labeled]  # 특정 라벨이 붙을 때만 작동 (비용 절약)
+
+jobs:
+  solve-issue:
+    if: github.event.label.name == 'claude-fix'  # 'claude-fix' 라벨이 붙었을 때만 실행
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Claude Code Action
+        uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          # Linear에서 넘어온 이슈 제목과 내용을 Claude에게 전달
+          prompt: |
+            사용자가 다음 이슈를 해결해달라고 요청했습니다.
+            이슈 제목: ${{ github.event.issue.title }}
+            이슈 내용: ${{ github.event.issue.body }}
+            
+            코드를 수정하고, 테스트를 진행한 뒤, 성공하면 PR(Pull Request)을 생성해줘.
